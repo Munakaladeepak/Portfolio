@@ -12,7 +12,7 @@ export default function NeuralBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const mouse = { x: null, y: null, radius: 150 };
+    const mouse = { x: null, y: null, radius: 165 };
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
@@ -33,14 +33,15 @@ export default function NeuralBackground() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
+    const palette = ['251, 191, 36', '251, 113, 133', '45, 212, 191'];
     const nodeCount = Math.min(72, Math.floor((width * height) / 22000));
-    const nodes = Array.from({ length: nodeCount }, () => ({
+    const nodes = Array.from({ length: nodeCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.42,
       vy: (Math.random() - 0.5) * 0.42,
       radius: Math.random() * 1.8 + 1,
-      hue: Math.random() > 0.35 ? '34, 211, 238' : '167, 139, 250',
+      hue: palette[idx % palette.length],
     }));
 
     const draw = () => {
@@ -60,8 +61,8 @@ export default function NeuralBackground() {
           const dist = Math.hypot(dx, dy);
           if (dist < mouse.radius) {
             const force = (mouse.radius - dist) / mouse.radius;
-            n.x -= (dx / (dist || 1)) * force * 0.8;
-            n.y -= (dy / (dist || 1)) * force * 0.8;
+            n.x -= (dx / (dist || 1)) * force * 0.9;
+            n.y -= (dy / (dist || 1)) * force * 0.9;
           }
         }
 
@@ -77,11 +78,11 @@ export default function NeuralBackground() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < 140) {
-            const alpha = (1 - dist / 140) * 0.22;
+            const alpha = (1 - dist / 140) * 0.2;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+            ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }

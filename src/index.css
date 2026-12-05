@@ -9,8 +9,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #05070e;
-    color: #e2e8f0;
+    background-color: #09060d;
+    color: #f5f5f4;
     scroll-behavior: smooth;
   }
 
@@ -18,49 +18,51 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #05070e;
+    background: #09060d;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(56, 189, 248, 0.25);
+    background: rgba(251, 191, 36, 0.28);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(56, 189, 248, 0.5);
+    background: rgba(251, 113, 133, 0.55);
   }
 }
 
-/* Futuristic Grid & Scanline Overlays */
+/* Warm Obsidian Architectural Grid */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(251, 191, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 113, 133, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(7, 11, 23, 0.85));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: linear-gradient(145deg, rgba(24, 16, 34, 0.72), rgba(11, 7, 16, 0.88));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 191, 36, 0.14);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .glass-panel-hover {
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(34, 211, 238, 0.45);
+  border-color: rgba(251, 191, 36, 0.45);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.65),
-    0 0 32px rgba(34, 211, 238, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 26px 65px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(251, 113, 133, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .neon-text {
-  background: linear-gradient(135deg, #f8fafc 0%, #22d3ee 48%, #a78bfa 100%);
+  background: linear-gradient(135deg, #fffbeb 0%, #fbbf24 40%, #fb7185 75%, #2dd4bf 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -73,12 +75,12 @@
   }
   50% {
     opacity: 0.85;
-    transform: scale(1.06);
+    transform: scale(1.07);
   }
 }
 
 .animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+  animation: pulseGlow 4.5s ease-in-out infinite;
 }
 
 @keyframes scanBeam {
@@ -86,12 +88,48 @@
     transform: translateY(-100%);
   }
   100% {
-    transform: translateY(400%);
+    transform: translateY(420%);
   }
 }
 
 .scan-beam {
   animation: scanBeam 5.5s linear infinite;
+}
+
+/* Interactive 3D Cube / Orbital Ring */
+.scene-3d {
+  perspective: 900px;
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotateX(22deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(360deg);
+  }
+}
+
+.cube-3d {
+  transform-style: preserve-3d;
+  animation: orbitSpin 16s linear infinite;
+}
+
+.cube-3d:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-bob {
+  animation: floatBob 3.6s ease-in-out infinite;
 }
 
 @media print {

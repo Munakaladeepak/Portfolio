@@ -35,7 +35,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'ai-ml',
     label: 'AI & Machine Learning',
-    accent: 'cyan',
+    accent: 'amber',
     skills: [
       'Machine Learning',
       'Prompt Engineering',
@@ -52,7 +52,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'programming',
     label: 'Programming',
-    accent: 'violet',
+    accent: 'rose',
     skills: [
       'Python',
       'SQL',
@@ -66,7 +66,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'data',
     label: 'Data & Analytics',
-    accent: 'emerald',
+    accent: 'teal',
     skills: [
       'Data Collection & Curation',
       'Data Preprocessing',
@@ -80,7 +80,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'backend',
     label: 'Backend & DevOps',
-    accent: 'sky',
+    accent: 'fuchsia',
     skills: [
       'FastAPI',
       'Node.js',
@@ -96,13 +96,13 @@ export const SKILL_CATEGORIES = [
   {
     id: 'frontend',
     label: 'Frontend',
-    accent: 'fuchsia',
+    accent: 'orange',
     skills: ['React.js', 'Next.js', 'Tailwind CSS'],
   },
   {
     id: 'professional',
     label: 'Leadership & Soft Skills',
-    accent: 'amber',
+    accent: 'emerald',
     skills: [
       'Team Leadership',
       'Problem Solving',
@@ -185,6 +185,69 @@ export const PROJECTS = [
       { step: '02', name: 'Vapi Voice Stream', detail: 'Low-latency bidirectional voice conversation engine' },
       { step: '03', name: 'Gemini Reasoning', detail: 'Dynamic follow-up questions & response analysis' },
       { step: '04', name: 'Grading & Feedback', detail: 'Structured scorecard + personalized improvement plan' },
+    ],
+  },
+];
+
+export const MOCK_PROJECTS = [
+  {
+    id: 'mock-agent-mesh',
+    code: 'LAB-04',
+    isMock: true,
+    title: 'Multi-Agent Research Mesh',
+    category: 'Autonomous Agents (Concept)',
+    stack: ['LangGraph', 'FastAPI', 'ChromaDB'],
+    summary:
+      'Placeholder slot for upcoming multi-agent orchestration system that coordinates specialized planner, retriever, and verifier agents.',
+    bullets: [
+      'Mock card holder ready for next LangGraph + FastAPI build.',
+      'Designed to showcase stateful agent handoffs and tool calling.',
+    ],
+    pipeline: [
+      { step: '01', name: 'Task Planner', detail: 'Decomposes complex goals into agent subtasks' },
+      { step: '02', name: 'Vector Memory', detail: 'Shared ChromaDB context store' },
+      { step: '03', name: 'Tool Execution', detail: 'FastAPI async worker nodes' },
+      { step: '04', name: 'Synthesis', detail: 'Verified final brief generation' },
+    ],
+  },
+  {
+    id: 'mock-sql-copilot',
+    code: 'LAB-05',
+    isMock: true,
+    title: 'Natural Language SQL Copilot',
+    category: 'Data & Analytics (Concept)',
+    stack: ['Python', 'PostgreSQL', 'Gemini API'],
+    summary:
+      'Placeholder slot for an analytics copilot that translates plain-English business questions into safe, validated PostgreSQL queries.',
+    bullets: [
+      'Mock card holder ready for upcoming analytics & SQL project.',
+      'Includes schema-aware prompting and automated chart rendering.',
+    ],
+    pipeline: [
+      { step: '01', name: 'Schema Context', detail: 'Extracts PostgreSQL table metadata' },
+      { step: '02', name: 'NL-to-SQL', detail: 'Gemini generates parameterized SQL' },
+      { step: '03', name: 'Safety Guard', detail: 'Read-only query validation layer' },
+      { step: '04', name: 'Visual Insight', detail: 'Returns tabular & chart summaries' },
+    ],
+  },
+  {
+    id: 'mock-eval-studio',
+    code: 'LAB-06',
+    isMock: true,
+    title: 'RAG Evaluation & Guardrails Lab',
+    category: 'LLMOps & Testing (Concept)',
+    stack: ['Pytest', 'Docker', 'Redis'],
+    summary:
+      'Placeholder slot for an automated LLM evaluation harness benchmarking retrieval precision, latency, and hallucination rates.',
+    bullets: [
+      'Mock card holder ready for upcoming LLMOps & evaluation suite.',
+      'Containerized pipeline with Redis caching and CI/CD test gates.',
+    ],
+    pipeline: [
+      { step: '01', name: 'Golden Dataset', detail: 'Curated Q&A benchmark pairs' },
+      { step: '02', name: 'Batch Runner', detail: 'Dockerized Pytest evaluation suite' },
+      { step: '03', name: 'Metric Scoring', detail: 'Context recall & faithfulness checks' },
+      { step: '04', name: 'CI Gate', detail: 'GitHub Actions regression report' },
     ],
   },
 ];
