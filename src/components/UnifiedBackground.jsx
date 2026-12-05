@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
+import EditorialBackground from './EditorialBackground';
 
-export default function NeuralBackground() {
+function DevNeuralCanvas({ visible }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function NeuralBackground() {
     };
 
     window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
 
     const palette = ['45, 212, 191', '129, 140, 248', '148, 163, 184'];
@@ -78,7 +79,7 @@ export default function NeuralBackground() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < 140) {
-            const alpha = (1 - dist / 140) * 0.2;
+            const alpha = (1 - dist / 140) * 0.22;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
@@ -105,8 +106,37 @@ export default function NeuralBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 opacity-75 no-print"
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-700 ease-in-out no-print ${
+        visible ? 'opacity-80' : 'opacity-0'
+      }`}
       aria-hidden="true"
     />
+  );
+}
+
+export default function UnifiedBackground({ devMode }) {
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 no-print" aria-hidden="true">
+      {/* Editorial Mode Layer (Cream/Beige/Crimson Contour Canvas) */}
+      <div
+        className={`fixed inset-0 transition-opacity duration-700 ease-in-out ${
+          devMode ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <EditorialBackground />
+      </div>
+
+      {/* DevMode Layer (Dark Slate + Cyber Grid + Ambient Orbs + Neural Network) */}
+      <div
+        className={`fixed inset-0 bg-[#070b14] cyber-grid-overlay transition-opacity duration-700 ease-in-out ${
+          devMode ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-teal-500/14 blur-[130px] animate-pulse-glow" />
+        <div className="absolute top-32 right-1/6 h-80 w-80 rounded-full bg-indigo-500/16 blur-[130px] animate-pulse-glow" />
+      </div>
+
+      <DevNeuralCanvas visible={devMode} />
+    </div>
   );
 }

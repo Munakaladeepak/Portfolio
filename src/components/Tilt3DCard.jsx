@@ -18,11 +18,11 @@ export default function Tilt3DCard({ children, className = '', onClick }) {
     const px = x / rect.width;
     const py = y / rect.height;
 
-    const rotateY = (px - 0.5) * 10;
-    const rotateX = (0.5 - py) * 10;
+    const rotateY = (px - 0.5) * 6;
+    const rotateX = (0.5 - py) * 6;
 
     setStyle({
-      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`,
+      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`,
       glareX: Math.round(px * 100),
       glareY: Math.round(py * 100),
       hovering: true,
@@ -47,18 +47,18 @@ export default function Tilt3DCard({ children, className = '', onClick }) {
       style={{
         transform: style.transform,
         transition: style.hovering
-          ? 'transform 0.12s ease-out'
+          ? 'transform 0.14s ease-out'
           : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
         transformStyle: 'preserve-3d',
       }}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Dynamic 3D Specular Sheen */}
+      {/* Dynamic 3D Specular Sheen (Theme-aware) */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: style.hovering ? 1 : 0,
-          background: `radial-gradient(circle 240px at ${style.glareX}% ${style.glareY}%, rgba(45, 212, 191, 0.14), rgba(129, 140, 248, 0.08) 45%, transparent 75%)`,
+          background: `radial-gradient(circle 260px at ${style.glareX}% ${style.glareY}%, var(--sheen-a), var(--sheen-b) 50%, transparent 78%)`,
         }}
       />
       {children}

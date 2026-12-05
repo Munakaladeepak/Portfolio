@@ -32,17 +32,17 @@ export default function ProjectsSection({
               <button
                 type="button"
                 onClick={onBackHome}
-                className="inline-flex items-center gap-2 font-mono text-xs text-teal-300 hover:text-teal-200 mb-4 cursor-pointer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-[var(--accent-primary)] hover:opacity-80 mb-4 cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Main Portfolio</span>
               </button>
             )}
-            <p className="font-mono text-xs tracking-[0.22em] text-teal-400 uppercase mb-2">
-              Engineered Systems {isFullPage ? '· 06 Total' : '· Featured 03'}
+            <p className="font-mono text-xs tracking-[0.18em] text-[var(--accent-primary)] uppercase mb-2">
+              Selected Work {isFullPage ? '· 06 Total' : '· Featured 03'}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              {isFullPage ? 'All AI & ML Projects Lab' : 'Featured AI & ML Projects'}
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+              {isFullPage ? 'All AI & Backend Projects' : 'Featured AI & Backend Projects'}
             </h2>
           </div>
 
@@ -52,16 +52,16 @@ export default function ProjectsSection({
                 {[
                   { id: 'all', label: 'All (6)' },
                   { id: 'live', label: 'Deployed (3)' },
-                  { id: 'mock', label: 'Lab Holders (3)' },
+                  { id: 'mock', label: 'Upcoming (3)' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setFilterMode(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-xl font-mono text-xs border transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-xl font-mono text-xs border cursor-pointer ${
                       filterMode === tab.id
-                        ? 'bg-teal-400/20 border-teal-400 text-teal-200'
-                        : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
+                        ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--accent-contrast)]'
+                        : 'themed-card text-[var(--text-muted)] hover:text-[var(--accent-primary)]'
                     }`}
                   >
                     {tab.label}
@@ -72,7 +72,7 @@ export default function ProjectsSection({
               <button
                 type="button"
                 onClick={onOpenAllProjects}
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-400/15 border border-teal-400/40 px-4 py-2 text-xs font-mono text-teal-200 hover:bg-teal-400/25 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-4 py-2 text-xs font-mono font-medium text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent-primary)] cursor-pointer"
               >
                 <span>View All 6 Projects</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -86,8 +86,8 @@ export default function ProjectsSection({
             <Tilt3DCard
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className={`reveal-card group glass-panel glass-panel-hover rounded-3xl p-6 flex flex-col justify-between cursor-pointer ${
-                project.isMock ? 'border-dashed border-indigo-400/35' : ''
+              className={`reveal-card group themed-card themed-card-hover rounded-3xl p-6 flex flex-col justify-between cursor-pointer ${
+                project.isMock ? 'border-dashed border-[var(--border-strong)]' : ''
               }`}
             >
               <div>
@@ -95,22 +95,22 @@ export default function ProjectsSection({
                   <span
                     className={`font-mono text-xs rounded-lg px-2.5 py-1 border ${
                       project.isMock
-                        ? 'text-indigo-300 bg-indigo-500/10 border-indigo-400/30'
-                        : 'text-teal-300 bg-teal-500/10 border-teal-400/30'
+                        ? 'text-[var(--text-muted)] bg-[var(--surface-subtle)] border-[var(--border-strong)]'
+                        : 'text-[var(--accent-primary)] bg-[var(--accent-soft)] border-[var(--border-strong)] font-medium'
                     }`}
                   >
                     {project.code}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
                     {project.category}
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl font-bold text-white group-hover:text-teal-300 transition-colors mb-3">
+                <h3 className="font-display text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] mb-3">
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-slate-300 leading-relaxed mb-5">
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
                   {project.summary}
                 </p>
 
@@ -118,28 +118,28 @@ export default function ProjectsSection({
                   {project.bullets.map((b) => (
                     <li
                       key={b}
-                      className="text-xs text-slate-400 leading-relaxed flex items-start gap-2"
+                      className="text-xs text-[var(--text-muted)] leading-relaxed flex items-start gap-2"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                      <Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)] shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-white/10 space-y-4">
+              <div className="pt-4 border-t border-[var(--border-subtle)] space-y-4">
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md bg-slate-950/70 border border-white/10 px-2.5 py-1 font-mono text-[11px] text-slate-200"
+                      className="rounded-md bg-[var(--surface-inset)] border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-mono text-teal-300 group-hover:text-teal-200">
+                <div className="flex items-center justify-between text-xs font-mono font-medium text-[var(--accent-primary)]">
                   <span className="inline-flex items-center gap-1.5">
                     <Layers className="h-3.5 w-3.5" />
                     {project.isMock ? 'Preview Concept' : 'Inspect Architecture'}
@@ -155,55 +155,56 @@ export default function ProjectsSection({
       {/* Architecture Deep-Dive Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 no-print"
+          className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm p-4 no-print"
+          style={{ backgroundColor: 'var(--modal-backdrop)' }}
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-teal-400/35 shadow-[0_0_60px_rgba(45,212,191,0.16)]"
+            className="themed-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-[var(--border-strong)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <span className="font-mono text-xs text-teal-300 uppercase tracking-widest">
+                <span className="font-mono text-xs text-[var(--accent-primary)] uppercase tracking-widest font-medium">
                   {selectedProject.code} // {selectedProject.category}
                 </span>
-                <h3 className="font-display text-2xl font-bold text-white mt-1">
+                <h3 className="font-display text-2xl font-bold text-[var(--text-primary)] mt-1">
                   {selectedProject.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="rounded-xl p-2 bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-teal-400/40 transition-colors cursor-pointer"
+                className="rounded-xl p-2 bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:border-[var(--border-strong)] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="text-sm text-slate-300 leading-relaxed mb-6">
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
               {selectedProject.summary}
             </p>
 
             <div className="mb-6">
-              <p className="font-mono text-xs text-slate-400 uppercase tracking-wider mb-3">
+              <p className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider mb-3">
                 System Pipeline Architecture
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {selectedProject.pipeline.map((node) => (
                   <div
                     key={node.step}
-                    className="rounded-2xl bg-slate-950/65 border border-teal-500/20 p-4"
+                    className="rounded-2xl bg-[var(--surface-inset)] border border-[var(--border-subtle)] p-4"
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-xs font-bold text-teal-400">
+                      <span className="font-mono text-xs font-bold text-[var(--accent-primary)]">
                         {node.step}
                       </span>
-                      <span className="font-display text-sm font-semibold text-white">
+                      <span className="font-display text-sm font-bold text-[var(--text-primary)]">
                         {node.name}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                       {node.detail}
                     </p>
                   </div>
@@ -211,11 +212,11 @@ export default function ProjectsSection({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-[var(--border-subtle)]">
               {selectedProject.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg bg-teal-500/10 border border-teal-400/30 px-3 py-1 font-mono text-xs text-teal-200"
+                  className="rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-3 py-1 font-mono text-xs text-[var(--text-primary)]"
                 >
                   {tech}
                 </span>

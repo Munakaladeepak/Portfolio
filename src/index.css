@@ -6,97 +6,130 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* =========================================================
+   DUAL THEME SYSTEM: Editorial (Cream/Crimson) <-> DevMode (Slate/Teal)
+   ========================================================= */
+:root,
+[data-theme="editorial"] {
+  --bg-base: #faf6f0;
+  --surface-card: rgba(255, 253, 249, 0.88);
+  --surface-subtle: #efe7da;
+  --surface-inset: #faf6f0;
+  --surface-nav: rgba(255, 253, 249, 0.9);
+  --border-subtle: #e3d6c3;
+  --border-strong: #d4c3aa;
+  --text-primary: #241417;
+  --text-secondary: #4a3836;
+  --text-muted: #6e5a58;
+  --accent-primary: #9e1b24;
+  --accent-hover: #7f131b;
+  --accent-contrast: #faf6f0;
+  --accent-soft: rgba(158, 27, 36, 0.1);
+  --accent-secondary: #9e1b24;
+  --card-shadow: 0 12px 32px -12px rgba(36, 20, 23, 0.09);
+  --card-shadow-hover: 0 18px 40px -14px rgba(158, 27, 36, 0.16);
+  --accent-glow: 0 10px 24px -8px rgba(158, 27, 36, 0.4);
+  --modal-backdrop: rgba(36, 20, 23, 0.55);
+  --sheen-a: rgba(158, 27, 36, 0.07);
+  --sheen-b: rgba(227, 214, 195, 0.16);
+}
+
+[data-theme="dev"] {
+  --bg-base: #070b14;
+  --surface-card: rgba(15, 23, 42, 0.74);
+  --surface-subtle: rgba(15, 23, 42, 0.92);
+  --surface-inset: rgba(2, 6, 23, 0.65);
+  --surface-nav: rgba(12, 19, 34, 0.82);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(45, 212, 191, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #2dd4bf;
+  --accent-hover: #14b8a6;
+  --accent-contrast: #020617;
+  --accent-soft: rgba(45, 212, 191, 0.13);
+  --accent-secondary: #818cf8;
+  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --card-shadow-hover: 0 26px 65px rgba(0, 0, 0, 0.68), 0 0 36px rgba(45, 212, 191, 0.14);
+  --accent-glow: 0 0 28px rgba(45, 212, 191, 0.3);
+  --modal-backdrop: rgba(2, 6, 23, 0.8);
+  --sheen-a: rgba(45, 212, 191, 0.14);
+  --sheen-b: rgba(129, 140, 248, 0.08);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #070b14;
-    color: #f1f5f9;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
     scroll-behavior: smooth;
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #070b14;
+    background: var(--bg-base);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(45, 212, 191, 0.25);
+    background: var(--border-strong);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(129, 140, 248, 0.5);
+    background: var(--accent-primary);
   }
 }
 
-/* Cool Nordic Slate Architectural Grid */
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(45, 212, 191, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(129, 140, 248, 0.04) 1px, transparent 1px);
-  background-size: 52px 52px;
+/* Global smooth theme transitions across every component */
+.theme-smooth,
+.theme-smooth * {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-panel {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(9, 14, 26, 0.88));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Architectural Surfaces */
+.themed-card {
+  background-color: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
 }
 
-.glass-panel-hover {
-  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+.themed-card-hover {
+  transition:
+    background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-panel-hover:hover {
-  border-color: rgba(45, 212, 191, 0.42);
-  box-shadow:
-    0 26px 65px rgba(0, 0, 0, 0.68),
-    0 0 36px rgba(45, 212, 191, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.themed-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
 }
 
-.neon-text {
-  background: linear-gradient(135deg, #f8fafc 0%, #5eead4 45%, #818cf8 88%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.themed-nav {
+  background-color: var(--surface-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.78;
-    transform: scale(1.06);
-  }
+.cyber-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 4.5s ease-in-out infinite;
-}
-
-@keyframes scanBeam {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(420%);
-  }
-}
-
-.scan-beam {
-  animation: scanBeam 5.5s linear infinite;
-}
-
-/* Interactive 3D Cube / Orbital Ring */
+/* Interactive 3D Cube for DevMode */
 .scene-3d {
   perspective: 900px;
 }
@@ -119,23 +152,38 @@
   animation-play-state: paused;
 }
 
-@keyframes floatBob {
+@keyframes gentleFloat {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
 }
 
-.animate-float-bob {
-  animation: floatBob 3.6s ease-in-out infinite;
+.animate-gentle-float {
+  animation: gentleFloat 3.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
 }
 
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #241417 !important;
   }
   .no-print {
     display: none !important;

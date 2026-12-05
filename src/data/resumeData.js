@@ -1,18 +1,18 @@
 export const PROFILE = {
   name: 'Munakala Deepak',
   handle: 'MUNAKALA_DEEPAK',
-  role: 'AI & Analytics | Machine Learning | LLM and RAG Applications',
+  role: 'AI Engineer | Python Backend Engineer | LLM & RAG Applications',
   specialties: [
+    'AI Engineering',
+    'Python Backend Systems',
+    'LLM & RAG Pipelines',
     'Prompt Engineering',
-    'RAG & Vector Pipelines',
-    'Machine Learning Systems',
-    'Voice AI Agents',
-    'Full-Stack AI Apps',
+    'FastAPI & REST APIs',
   ],
   location: 'India · Remote Ready',
-  availability: 'Seeking Cognizant GenC Next / GenC (AI & Analytics)',
+  availability: 'Seeking Internships · AI Engineer & Python Backend Roles',
   summary:
-    'Final-year B.Tech Computer Science student (CGPA 7.91, graduating 2027) specializing in AI, Machine Learning, Prompt Engineering, and RAG applications. Led FinanceGPT as Team Lead at CodeTantra and built AI Bankruptcy Prediction and Interview AI with Python, SQL, and Gemini API.',
+    'Final-year B.Tech Computer Science student (CGPA 7.91, graduating 2027) specializing in AI Engineering, Python Backend Development, Prompt Engineering, and RAG applications. Built FinanceGPT during an AI internship at CodeTantra, along with Interview AI and data-driven Python systems using FastAPI, SQL, and Gemini API.',
   contact: {
     email: 'munakaladeepak@gmail.com',
     phone: '9652462235',
@@ -25,9 +25,9 @@ export const PROFILE = {
   },
   metrics: [
     { label: 'B.Tech CGPA', value: '7.91', sub: 'Graduating 2027' },
-    { label: 'AI Systems Built', value: '03+', sub: 'RAG, ML & Voice AI' },
-    { label: 'Internship Role', value: 'Lead', sub: 'CodeTantra · 2 Mos' },
-    { label: 'Core Stack', value: 'LLM', sub: 'Python · LangChain · Gemini' },
+    { label: 'AI Systems Built', value: '03+', sub: 'RAG, Python & Voice AI' },
+    { label: 'Internship', value: 'AI Dev', sub: 'CodeTantra · 2 Mos' },
+    { label: 'Core Stack', value: 'Python', sub: 'FastAPI · LangChain · Gemini' },
   ],
 };
 
@@ -116,16 +116,16 @@ export const SKILL_CATEGORIES = [
 export const EXPERIENCE = [
   {
     id: 'codetantra',
-    role: 'Prompt Engineering Intern (Team Lead)',
+    role: 'Prompt Engineering & AI Developer Intern',
     company: 'CodeTantra',
     mode: 'Remote',
     duration: '2 Months',
     highlights: [
-      'Led a small team building FinanceGPT, a finance-focused GPT application, using Python-based prompt engineering and RAG.',
+      'Developed FinanceGPT, a finance-focused GPT application, using Python-based prompt engineering and RAG.',
       'Built and curated the dataset for the RAG model, improving retrieval relevance and grounding of answers to finance queries.',
-      'Managed the project pipeline end to end, covering data flow, model integration and task coordination across the team.',
+      'Engineered the end-to-end project pipeline covering data flow, model integration, and backend validation.',
     ],
-    tags: ['Python', 'Prompt Engineering', 'RAG', 'Team Leadership', 'Dataset Curation'],
+    tags: ['Python', 'Prompt Engineering', 'RAG', 'Dataset Curation', 'Pipeline Engineering'],
   },
 ];
 

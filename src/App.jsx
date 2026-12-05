@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
-import NeuralBackground from './components/NeuralBackground';
+import UnifiedBackground from './components/UnifiedBackground';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import SkillsSection from './components/SkillsSection';
@@ -12,6 +12,7 @@ import ProjectsSection from './components/ProjectsSection';
 import EducationContactSection from './components/EducationContactSection';
 import ContactModal from './components/ContactModal';
 import FloatingChatbot from './components/FloatingChatbot';
+import WelcomeIntro from './components/WelcomeIntro';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -22,6 +23,40 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [pendingSection, setPendingSection] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [devMode, setDevMode] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio_dev_mode') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem('portfolio_intro_seen');
+    } catch {
+      return false;
+    }
+  });
+
+  // Apply data-theme on root html element for seamless CSS variable transitions
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', devMode ? 'dev' : 'editorial');
+    try {
+      localStorage.setItem('portfolio_dev_mode', devMode ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [devMode]);
+
+  const handleIntroComplete = () => {
+    try {
+      sessionStorage.setItem('portfolio_intro_seen', '1');
+    } catch {
+      // Ignore storage errors
+    }
+    setShowIntro(false);
+  };
 
   const handleNavigatePage = (page, sectionId = null) => {
     setCurrentPage(page);
@@ -47,6 +82,18 @@ export default function App() {
   }, [currentPage, pendingSection]);
 
   useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      const pct = total > 0 ? Math.min(100, Math.round((window.scrollY / total) * 100)) : 0;
+      setScrollProgress(pct);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [currentPage]);
+
+  useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setContactOpen(false);
@@ -56,18 +103,18 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // GSAP Entrance & ScrollTrigger Choreography (re-runs smoothly on page switch)
+  // GSAP Entrance & ScrollTrigger Choreography
   useGSAP(
     () => {
       if (currentPage === 'home') {
         gsap.fromTo(
           '.hero-stagger',
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
-            stagger: 0.09,
+            duration: 0.65,
+            stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -75,13 +122,12 @@ export default function App() {
 
         gsap.fromTo(
           '.hero-card',
-          { scale: 0.94, y: 28, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
-            scale: 1,
             y: 0,
             opacity: 1,
-            duration: 0.85,
-            delay: 0.15,
+            duration: 0.75,
+            delay: 0.12,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -91,11 +137,11 @@ export default function App() {
       gsap.utils.toArray('.reveal-section').forEach((section) => {
         gsap.fromTo(
           section,
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.6,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -110,12 +156,12 @@ export default function App() {
       gsap.utils.toArray('.reveal-card').forEach((card, index) => {
         gsap.fromTo(
           card,
-          { y: 26, opacity: 0 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            delay: (index % 3) * 0.07,
+            duration: 0.55,
+            delay: (index % 3) * 0.06,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -133,13 +179,16 @@ export default function App() {
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen bg-[#070b14] cyber-grid text-slate-100 overflow-x-hidden"
+      className="theme-smooth relative min-h-screen text-[var(--text-primary)] overflow-x-hidden"
     >
-      <NeuralBackground />
+      <UnifiedBackground devMode={devMode} />
       <Navbar
         currentPage={currentPage}
         onNavigatePage={handleNavigatePage}
         onOpenContact={() => setContactOpen(true)}
+        scrollProgress={scrollProgress}
+        devMode={devMode}
+        onToggleDevMode={() => setDevMode((prev) => !prev)}
       />
 
       <main className="relative z-10">
@@ -153,6 +202,7 @@ export default function App() {
             <HeroSection
               onOpenContact={() => setContactOpen(true)}
               onOpenAllProjects={() => handleNavigatePage('projects')}
+              devMode={devMode}
             />
             <SkillsSection />
             <ExperienceSection />
@@ -165,9 +215,9 @@ export default function App() {
         )}
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center font-mono text-xs text-slate-500 no-print">
+      <footer className="relative z-10 border-t border-[var(--border-subtle)] py-8 px-4 text-center font-mono text-xs text-[var(--text-muted)] no-print">
         <p>
-          © {CURRENT_YEAR} Munakala Deepak · Engineered with React, Vite, Tailwind CSS &amp; GSAP
+          © {CURRENT_YEAR} Munakala Deepak · Built with React, Vite, Tailwind CSS &amp; GSAP
         </p>
       </footer>
 
@@ -177,6 +227,8 @@ export default function App() {
       />
 
       <FloatingChatbot />
+
+      {showIntro && <WelcomeIntro onComplete={handleIntroComplete} />}
     </div>
   );
 }

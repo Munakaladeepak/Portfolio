@@ -7,10 +7,10 @@ export default function EducationContactSection({ onOpenContact }) {
       <div className="mx-auto max-w-6xl space-y-12">
         <div>
           <div className="reveal-section mb-10">
-            <p className="font-mono text-xs tracking-[0.22em] text-teal-400 uppercase mb-2">
+            <p className="font-mono text-xs tracking-[0.18em] text-[var(--accent-primary)] uppercase mb-2">
               Academic &amp; Verified Credentials
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
               Education &amp; Certifications
             </h2>
           </div>
@@ -20,37 +20,39 @@ export default function EducationContactSection({ onOpenContact }) {
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.degree}
-                  className="reveal-card glass-panel glass-panel-hover rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="reveal-card themed-card themed-card-hover rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-500/10 border border-teal-400/30 text-teal-300">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-strong)] text-[var(--accent-primary)]">
                       <GraduationCap className="h-6 w-6" />
                     </div>
                     <div>
-                      <span className="font-mono text-[11px] text-teal-400 uppercase tracking-wider">
+                      <span className="font-mono text-[11px] font-medium text-[var(--accent-primary)] uppercase tracking-wider">
                         {edu.status}
                       </span>
-                      <h3 className="font-display text-xl font-bold text-white mt-0.5">
+                      <h3 className="font-display text-xl font-bold text-[var(--text-primary)] mt-0.5">
                         {edu.degree}
                       </h3>
-                      <p className="text-sm text-slate-300 mt-1">{edu.institution}</p>
-                      <p className="font-mono text-xs text-indigo-300 mt-1.5">
+                      <p className="text-sm text-[var(--text-secondary)] mt-1">
+                        {edu.institution}
+                      </p>
+                      <p className="font-mono text-xs text-[var(--accent-primary)] font-medium mt-1.5">
                         {edu.detail}
                       </p>
                     </div>
                   </div>
-                  <div className="font-mono text-xs text-slate-400 sm:text-right shrink-0">
+                  <div className="font-mono text-xs text-[var(--text-muted)] sm:text-right shrink-0">
                     {edu.period}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="lg:col-span-4 reveal-card glass-panel rounded-3xl p-6 flex flex-col justify-between">
+            <div className="lg:col-span-4 reveal-card themed-card rounded-3xl p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-5">
-                  <Award className="h-5 w-5 text-indigo-400" />
-                  <h3 className="font-display text-lg font-semibold text-white">
+                  <Award className="h-5 w-5 text-[var(--accent-primary)]" />
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     Certifications
                   </h3>
                 </div>
@@ -58,15 +60,15 @@ export default function EducationContactSection({ onOpenContact }) {
                   {CERTIFICATIONS.map((cert) => (
                     <div
                       key={cert.name}
-                      className="rounded-2xl bg-slate-950/60 border border-white/10 p-4 flex items-center justify-between"
+                      className="rounded-2xl bg-[var(--surface-inset)] border border-[var(--border-subtle)] p-4 flex items-center justify-between"
                     >
                       <div>
-                        <p className="font-display text-base font-semibold text-white">
+                        <p className="font-display text-base font-bold text-[var(--text-primary)]">
                           {cert.name}
                         </p>
-                        <p className="text-xs text-slate-400">{cert.issuer}</p>
+                        <p className="text-xs text-[var(--text-muted)]">{cert.issuer}</p>
                       </div>
-                      <span className="font-mono text-xs font-bold text-indigo-300 bg-indigo-500/15 border border-indigo-400/30 px-2.5 py-1 rounded-lg">
+                      <span className="font-mono text-xs font-bold text-[var(--accent-primary)] bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-2.5 py-1 rounded-lg">
                         {cert.badge}
                       </span>
                     </div>
@@ -74,7 +76,7 @@ export default function EducationContactSection({ onOpenContact }) {
                 </div>
               </div>
 
-              <p className="font-mono text-[11px] text-slate-500 mt-6">
+              <p className="font-mono text-[11px] text-[var(--text-muted)] mt-6">
                 // Verified foundational programming credentials
               </p>
             </div>
@@ -82,23 +84,25 @@ export default function EducationContactSection({ onOpenContact }) {
         </div>
 
         {/* Sleek CTA Banner that opens Contact Pop-up */}
-        <div className="reveal-card glass-panel rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden no-print">
-          <div className="pointer-events-none absolute -right-20 -bottom-20 h-60 w-60 rounded-full bg-teal-500/15 blur-[90px]" />
+        <div
+          style={{ boxShadow: 'var(--accent-glow)' }}
+          className="reveal-card rounded-3xl bg-[var(--accent-primary)] text-[var(--accent-contrast)] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 no-print"
+        >
           <div className="space-y-2 max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.22em] text-teal-400 uppercase">
-              Ready to Collaborate
+            <p className="font-mono text-xs tracking-[0.18em] opacity-85 uppercase">
+              Let&apos;s Connect
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold">
               Interested in working together?
             </h3>
-            <p className="text-sm text-slate-300">
-              {PROFILE.availability} — open a quick contact card to copy my email, phone, or reach out on GitHub &amp; LinkedIn.
+            <p className="text-sm opacity-90">
+              {PROFILE.availability} — open the contact pop-up to copy my email, phone, or connect on GitHub &amp; LinkedIn.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenContact}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-teal-400 to-indigo-400 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(45,212,191,0.28)] hover:brightness-110 transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent-contrast)] px-6 py-3.5 text-sm font-semibold text-[var(--accent-primary)] hover:opacity-90 cursor-pointer shrink-0 shadow-sm"
           >
             <Mail className="h-4 w-4" />
             <span>Open Contact Pop-up</span>

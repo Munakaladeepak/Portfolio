@@ -1,4 +1,4 @@
-import { ArrowLeft, Mail, Printer } from 'lucide-react';
+import { ArrowLeft, Mail, Printer, Terminal } from 'lucide-react';
 
 const HOME_NAV_ITEMS = [
   { id: 'summary', label: 'Summary' },
@@ -7,34 +7,14 @@ const HOME_NAV_ITEMS = [
   { id: 'education', label: 'Education' },
 ];
 
-function BrandEmblem() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-5 w-5 text-teal-300"
-      aria-hidden="true"
-    >
-      <path
-        d="M12 2.5L20.5 7.5V16.5L12 21.5L3.5 16.5V7.5L12 2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 7L16.5 12L12 17L7.5 12L12 7Z"
-        fill="currentColor"
-        fillOpacity="0.28"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="12" r="1.6" fill="#818cf8" />
-    </svg>
-  );
-}
-
-export default function Navbar({ currentPage, onNavigatePage, onOpenContact }) {
+export default function Navbar({
+  currentPage,
+  onNavigatePage,
+  onOpenContact,
+  scrollProgress = 0,
+  devMode,
+  onToggleDevMode,
+}) {
   const handleHomeSectionClick = (sectionId) => {
     if (currentPage !== 'home') {
       onNavigatePage('home', sectionId);
@@ -46,32 +26,39 @@ export default function Navbar({ currentPage, onNavigatePage, onOpenContact }) {
 
   return (
     <header className="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 no-print">
-      <nav className="mx-auto max-w-6xl glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4">
+      <nav className="relative mx-auto max-w-6xl rounded-2xl themed-nav px-4 py-2.5 flex items-center justify-between gap-3 overflow-hidden">
+        {/* Reading Progress Line */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-[var(--accent-primary)] transition-all duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+
+        {/* Brand */}
         <button
           type="button"
           onClick={() => onNavigatePage('home', 'summary')}
-          className="flex items-center gap-2.5 group cursor-pointer text-left"
+          className="flex items-center gap-3 group cursor-pointer text-left shrink-0"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-400/35 group-hover:border-teal-300 transition-colors">
-            <BrandEmblem />
-            <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-teal-400 shadow-[0_0_8px_#2dd4bf]" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-primary)] text-[var(--accent-contrast)] font-display text-xs font-bold tracking-wider shadow-sm">
+            MD
           </div>
-          <div className="leading-tight">
-            <span className="font-display text-sm font-semibold tracking-wide text-white block">
-              DEEPAK.AI
+          <div className="leading-tight hidden sm:block">
+            <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] block">
+              Munakala Deepak
             </span>
-            <span className="font-mono text-[10px] tracking-widest text-teal-300/85 uppercase">
-              {currentPage === 'projects' ? 'Projects Lab' : 'AI Engineer'}
+            <span className="font-mono text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
+              {devMode ? 'DEV_MODE // AI' : currentPage === 'projects' ? 'Projects Archive' : 'AI & Python Backend'}
             </span>
           </div>
         </button>
 
-        <div className="hidden md:flex items-center gap-1">
+        {/* Nav Links */}
+        <div className="hidden lg:flex items-center gap-1">
           {currentPage === 'projects' ? (
             <button
               type="button"
               onClick={() => onNavigatePage('home', 'summary')}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-teal-200 hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Portfolio</span>
@@ -82,7 +69,7 @@ export default function Navbar({ currentPage, onNavigatePage, onOpenContact }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleHomeSectionClick(item.id)}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-teal-300 hover:bg-white/5 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] cursor-pointer"
               >
                 {item.label}
               </button>
@@ -92,22 +79,47 @@ export default function Navbar({ currentPage, onNavigatePage, onOpenContact }) {
           <button
             type="button"
             onClick={() => onNavigatePage('projects')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
               currentPage === 'projects'
-                ? 'bg-teal-400/15 text-teal-200 border border-teal-400/35'
-                : 'text-slate-300 hover:text-teal-300 hover:bg-white/5'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                : 'text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:bg-[var(--accent-soft)]'
             }`}
           >
             Projects (6)
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Right Controls: DevMode Toggle, PDF, Contact */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* DevMode Smooth Toggle Button */}
+          <button
+            type="button"
+            onClick={onToggleDevMode}
+            role="switch"
+            aria-checked={devMode}
+            title="Toggle DevMode"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-mono font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
+          >
+            <Terminal className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            <span>DevMode</span>
+            <span
+              className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors duration-500 ${
+                devMode ? 'bg-[var(--accent-primary)]' : 'bg-[var(--border-strong)]'
+              }`}
+            >
+              <span
+                className={`inline-block h-3 w-3 rounded-full bg-[var(--accent-contrast)] shadow-sm transform transition-transform duration-500 ${
+                  devMode ? 'translate-x-3.5' : 'translate-x-0.5'
+                }`}
+              />
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={() => window.print()}
             title="Print / Save PDF Resume"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-teal-400/40 hover:text-teal-200 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>PDF</span>
@@ -116,9 +128,9 @@ export default function Navbar({ currentPage, onNavigatePage, onOpenContact }) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-400/20 to-indigo-500/20 border border-teal-400/40 px-3.5 py-1.5 text-xs font-mono font-medium text-teal-200 hover:from-teal-400/30 hover:to-indigo-500/30 hover:border-teal-300 transition-all shadow-[0_0_20px_rgba(45,212,191,0.14)] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] shadow-sm cursor-pointer"
           >
-            <Mail className="h-3.5 w-3.5 text-teal-300" />
+            <Mail className="h-3.5 w-3.5" />
             <span>Contact</span>
           </button>
         </div>

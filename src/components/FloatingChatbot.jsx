@@ -30,9 +30,9 @@ function getBotReply(rawInput) {
     return PROJECTS.map((p) => `• ${p.title} (${p.stack.join(', ')})`).join('\n');
   }
 
-  if (q.includes('exp') || q.includes('intern') || q.includes('codetantra') || q.includes('lead')) {
+  if (q.includes('exp') || q.includes('intern') || q.includes('codetantra') || q.includes('dev')) {
     const exp = EXPERIENCE[0];
-    return `${exp.role} at ${exp.company} (${exp.mode}, ${exp.duration}). Led a team building FinanceGPT using Python-based prompt engineering & RAG.`;
+    return `${exp.role} at ${exp.company} (${exp.mode}, ${exp.duration}). Built FinanceGPT using Python-based prompt engineering, RAG dataset curation, and backend integration.`;
   }
 
   if (q.includes('edu') || q.includes('cgpa') || q.includes('college')) {
@@ -44,7 +44,7 @@ function getBotReply(rawInput) {
     return `Email: ${PROFILE.contact.email}\nPhone: ${PROFILE.contact.phone}\nGitHub: ${PROFILE.contact.githubLabel}`;
   }
 
-  return `${PROFILE.name} is a final-year B.Tech CS student (CGPA 7.91, graduating 2027) specializing in AI & Analytics, Machine Learning, Prompt Engineering, and RAG Applications.`;
+  return `${PROFILE.name} is a final-year B.Tech CS student (CGPA 7.91, graduating 2027) seeking internships and AI Engineer / Python Backend Engineer roles.`;
 }
 
 export default function FloatingChatbot() {
@@ -53,7 +53,7 @@ export default function FloatingChatbot() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: "Hi! I'm Deepak's AI assistant. Ask me about his RAG projects, skills, or CodeTantra internship.",
+      text: "Hi! I'm Deepak's AI assistant. Ask me about his RAG projects, Python backend skills, or CodeTantra internship.",
     },
   ]);
   const endRef = useRef(null);
@@ -79,46 +79,46 @@ export default function FloatingChatbot() {
   return (
     <div className="fixed bottom-6 right-6 z-50 no-print flex flex-col items-end gap-3">
       {isOpen && (
-        <div className="glass-panel w-[330px] sm:w-[360px] rounded-3xl overflow-hidden border border-teal-400/35 shadow-[0_24px_70px_rgba(0,0,0,0.75)] transition-all duration-300">
-          <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-teal-500/15 via-indigo-500/10 to-transparent border-b border-white/10">
+        <div className="themed-card w-[330px] sm:w-[360px] rounded-3xl overflow-hidden border border-[var(--border-strong)] shadow-2xl">
+          <div className="flex items-center justify-between px-4 py-3 bg-[var(--accent-primary)] text-[var(--accent-contrast)]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-400/20 border border-teal-400/40 text-teal-300">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 border border-white/25">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <p className="font-display text-xs font-semibold text-white">
-                  Deepak AI Assistant
+                <p className="font-display text-xs font-bold">
+                  Deepak Assistant
                 </p>
-                <p className="font-mono text-[10px] text-teal-300 flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" />
-                  Online · Resume RAG
+                <p className="font-mono text-[10px] opacity-85 flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+                  Online · Resume Q&amp;A
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="rounded-lg p-1.5 opacity-80 hover:opacity-100 hover:bg-white/15 cursor-pointer"
               aria-label="Close chat"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 px-3.5 py-2.5 border-b border-white/10 bg-slate-950/40">
+          <div className="flex flex-wrap gap-1.5 px-3.5 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--surface-inset)]">
             {QUICK_PROMPTS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => sendMessage(chip)}
-                className="rounded-full bg-teal-400/10 border border-teal-400/25 px-2.5 py-1 text-[10px] font-mono text-teal-200 hover:bg-teal-400/20 transition-colors cursor-pointer"
+                className="rounded-full bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-2.5 py-1 text-[10px] font-mono text-[var(--text-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent-primary)] cursor-pointer"
               >
                 {chip}
               </button>
             ))}
           </div>
 
-          <div className="h-60 overflow-y-auto p-3.5 space-y-2.5 text-xs">
+          <div className="h-60 overflow-y-auto p-3.5 space-y-2.5 text-xs bg-[var(--surface-card)]">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
@@ -127,13 +127,13 @@ export default function FloatingChatbot() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-gradient-to-r from-teal-400 to-indigo-400 text-slate-950 font-medium'
-                      : 'bg-white/5 border border-white/10 text-slate-200'
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)] font-medium'
+                      : 'bg-[var(--surface-inset)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   {msg.role === 'bot' && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[9px] text-teal-300 uppercase tracking-wider mb-1 block">
-                      <Sparkles className="h-2.5 w-2.5" /> AI Twin
+                    <span className="inline-flex items-center gap-1 font-mono text-[9px] text-[var(--accent-primary)] uppercase tracking-wider mb-1 block font-semibold">
+                      <Sparkles className="h-2.5 w-2.5" /> Assistant
                     </span>
                   )}
                   {msg.text}
@@ -148,18 +148,18 @@ export default function FloatingChatbot() {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 px-3 py-2.5 border-t border-white/10 bg-slate-950/50"
+            className="flex items-center gap-2 px-3 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-inset)]"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about projects, skills..."
-              className="flex-1 bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none px-1"
+              className="flex-1 bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none px-1"
             />
             <button
               type="submit"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-teal-400 to-indigo-400 text-slate-950 hover:brightness-110 transition-all cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-primary)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
               aria-label="Send message"
             >
               <Send className="h-3.5 w-3.5" />
@@ -173,9 +173,9 @@ export default function FloatingChatbot() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Toggle AI Chatbot"
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-indigo-400 text-slate-950 shadow-[0_10px_35px_rgba(45,212,191,0.34)] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer animate-float-bob"
+        style={{ boxShadow: 'var(--accent-glow)' }}
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-primary)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] hover:scale-110 active:scale-95 transition-transform duration-300 cursor-pointer animate-gentle-float"
       >
-        <span className="absolute inset-0 rounded-full bg-teal-400/35 animate-ping opacity-40 pointer-events-none" />
         {isOpen ? (
           <X className="relative h-6 w-6 stroke-[2.2]" />
         ) : (
