@@ -33,7 +33,7 @@ export default function NeuralBackground() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    const palette = ['251, 191, 36', '251, 113, 133', '45, 212, 191'];
+    const palette = ['45, 212, 191', '129, 140, 248', '148, 163, 184'];
     const nodeCount = Math.min(72, Math.floor((width * height) / 22000));
     const nodes = Array.from({ length: nodeCount }, (_, idx) => ({
       x: Math.random() * width,
@@ -82,7 +82,7 @@ export default function NeuralBackground() {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
+            ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }

@@ -133,7 +133,7 @@ export default function App() {
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen bg-[#09060d] cyber-grid text-stone-100 overflow-x-hidden"
+      className="relative min-h-screen bg-[#070b14] cyber-grid text-slate-100 overflow-x-hidden"
     >
       <NeuralBackground />
       <Navbar
@@ -165,7 +165,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center font-mono text-xs text-stone-500 no-print">
+      <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center font-mono text-xs text-slate-500 no-print">
         <p>
           © {CURRENT_YEAR} Munakala Deepak · Engineered with React, Vite, Tailwind CSS &amp; GSAP
         </p>

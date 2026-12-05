@@ -12,7 +12,7 @@ export const PROFILE = {
   location: 'India · Remote Ready',
   availability: 'Seeking Cognizant GenC Next / GenC (AI & Analytics)',
   summary:
-    'Final-year B.Tech Computer Science student (CGPA 7.91, graduating 2027) with a diploma in Computer Science Engineering and hands-on experience in Artificial Intelligence, Machine Learning, Prompt Engineering and Retrieval-Augmented Generation (RAG). Built a finance-focused GPT application as Team Lead during a prompt engineering internship, plus a bankruptcy prediction model and an AI voice interviewer. Strong in Python, SQL and data-driven problem solving. Seeking to join the Cognizant GenC Next / GenC program in AI & Analytics.',
+    'Final-year B.Tech Computer Science student (CGPA 7.91, graduating 2027) specializing in AI, Machine Learning, Prompt Engineering, and RAG applications. Led FinanceGPT as Team Lead at CodeTantra and built AI Bankruptcy Prediction and Interview AI with Python, SQL, and Gemini API.',
   contact: {
     email: 'munakaladeepak@gmail.com',
     phone: '9652462235',
@@ -35,7 +35,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'ai-ml',
     label: 'AI & Machine Learning',
-    accent: 'amber',
+    accent: 'teal',
     skills: [
       'Machine Learning',
       'Prompt Engineering',
@@ -52,7 +52,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'programming',
     label: 'Programming',
-    accent: 'rose',
+    accent: 'indigo',
     skills: [
       'Python',
       'SQL',
@@ -66,7 +66,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'data',
     label: 'Data & Analytics',
-    accent: 'teal',
+    accent: 'emerald',
     skills: [
       'Data Collection & Curation',
       'Data Preprocessing',
@@ -80,7 +80,7 @@ export const SKILL_CATEGORIES = [
   {
     id: 'backend',
     label: 'Backend & DevOps',
-    accent: 'fuchsia',
+    accent: 'sky',
     skills: [
       'FastAPI',
       'Node.js',
@@ -96,13 +96,13 @@ export const SKILL_CATEGORIES = [
   {
     id: 'frontend',
     label: 'Frontend',
-    accent: 'orange',
+    accent: 'cyan',
     skills: ['React.js', 'Next.js', 'Tailwind CSS'],
   },
   {
     id: 'professional',
     label: 'Leadership & Soft Skills',
-    accent: 'emerald',
+    accent: 'slate',
     skills: [
       'Team Leadership',
       'Problem Solving',

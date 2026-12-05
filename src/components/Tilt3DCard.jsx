@@ -58,7 +58,7 @@ export default function Tilt3DCard({ children, className = '', onClick }) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: style.hovering ? 1 : 0,
-          background: `radial-gradient(circle 240px at ${style.glareX}% ${style.glareY}%, rgba(251, 191, 36, 0.14), rgba(251, 113, 133, 0.06) 45%, transparent 75%)`,
+          background: `radial-gradient(circle 240px at ${style.glareX}% ${style.glareY}%, rgba(45, 212, 191, 0.14), rgba(129, 140, 248, 0.08) 45%, transparent 75%)`,
         }}
       />
       {children}

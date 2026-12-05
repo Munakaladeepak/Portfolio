@@ -9,8 +9,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #09060d;
-    color: #f5f5f4;
+    background-color: #070b14;
+    color: #f1f5f9;
     scroll-behavior: smooth;
   }
 
@@ -18,33 +18,33 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #09060d;
+    background: #070b14;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(251, 191, 36, 0.28);
+    background: rgba(45, 212, 191, 0.25);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(251, 113, 133, 0.55);
+    background: rgba(129, 140, 248, 0.5);
   }
 }
 
-/* Warm Obsidian Architectural Grid */
+/* Cool Nordic Slate Architectural Grid */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(251, 191, 36, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(251, 113, 133, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(45, 212, 191, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.04) 1px, transparent 1px);
   background-size: 52px 52px;
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(24, 16, 34, 0.72), rgba(11, 7, 16, 0.88));
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(9, 14, 26, 0.88));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.14);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel-hover {
@@ -54,15 +54,15 @@
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(251, 191, 36, 0.45);
+  border-color: rgba(45, 212, 191, 0.42);
   box-shadow:
-    0 26px 65px rgba(0, 0, 0, 0.72),
-    0 0 36px rgba(251, 113, 133, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 26px 65px rgba(0, 0, 0, 0.68),
+    0 0 36px rgba(45, 212, 191, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .neon-text {
-  background: linear-gradient(135deg, #fffbeb 0%, #fbbf24 40%, #fb7185 75%, #2dd4bf 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, #5eead4 45%, #818cf8 88%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -70,12 +70,12 @@
 
 @keyframes pulseGlow {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.4;
     transform: scale(1);
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.07);
+    opacity: 0.78;
+    transform: scale(1.06);
   }
 }
 
