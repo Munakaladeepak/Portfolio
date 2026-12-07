@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import EditorialBackground from './EditorialBackground';
 
-function DevNeuralCanvas({ visible }) {
+function DevNeuralCanvas({ active }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (!active) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -101,13 +102,13 @@ function DevNeuralCanvas({ visible }) {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []);
+  }, [active]);
 
   return (
     <canvas
       ref={canvasRef}
       className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-700 ease-in-out no-print ${
-        visible ? 'opacity-80' : 'opacity-0'
+        active ? 'opacity-80' : 'opacity-0'
       }`}
       aria-hidden="true"
     />
@@ -115,20 +116,33 @@ function DevNeuralCanvas({ visible }) {
 }
 
 export default function UnifiedBackground({ devMode }) {
+  // Keep fading-out canvas active briefly during the 700ms crossfade
+  const [settledDevMode, setSettledDevMode] = useState(devMode);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSettledDevMode(devMode);
+    }, 750);
+    return () => clearTimeout(t);
+  }, [devMode]);
+
+  const renderEditorial = !devMode || !settledDevMode;
+  const renderDev = devMode || settledDevMode;
+
   return (
     <div className="pointer-events-none fixed inset-0 z-0 no-print" aria-hidden="true">
-      {/* Editorial Mode Layer (Cream/Beige/Crimson Contour Canvas) */}
+      {/* Editorial Mode Layer */}
       <div
-        className={`fixed inset-0 transition-opacity duration-700 ease-in-out ${
+        className={`fixed inset-0 transition-opacity duration-700 ease-in-out will-change-[opacity] ${
           devMode ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <EditorialBackground />
+        {renderEditorial && <EditorialBackground />}
       </div>
 
-      {/* DevMode Layer (Dark Slate + Cyber Grid + Ambient Orbs + Neural Network) */}
+      {/* DevMode Layer */}
       <div
-        className={`fixed inset-0 bg-[#070b14] cyber-grid-overlay transition-opacity duration-700 ease-in-out ${
+        className={`fixed inset-0 bg-[#070b14] cyber-grid-overlay transition-opacity duration-700 ease-in-out will-change-[opacity] ${
           devMode ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -136,7 +150,7 @@ export default function UnifiedBackground({ devMode }) {
         <div className="absolute top-32 right-1/6 h-80 w-80 rounded-full bg-indigo-500/16 blur-[130px] animate-pulse-glow" />
       </div>
 
-      <DevNeuralCanvas visible={devMode} />
+      <DevNeuralCanvas active={renderDev} />
     </div>
   );
 }

@@ -83,13 +83,13 @@ export default function ProjectsSection({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {displayedProjects.map((project) => (
-            <Tilt3DCard
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className={`reveal-card group themed-card themed-card-hover rounded-3xl p-6 flex flex-col justify-between cursor-pointer ${
-                project.isMock ? 'border-dashed border-[var(--border-strong)]' : ''
-              }`}
-            >
+            <div key={project.id} className="reveal-card h-full">
+              <Tilt3DCard
+                onClick={() => setSelectedProject(project)}
+                className={`h-full group themed-card themed-card-hover rounded-3xl p-6 flex flex-col justify-between cursor-pointer ${
+                  project.isMock ? 'border-dashed border-[var(--border-strong)]' : ''
+                }`}
+              >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
@@ -148,6 +148,7 @@ export default function ProjectsSection({
                 </div>
               </div>
             </Tilt3DCard>
+            </div>
           ))}
         </div>
       </div>
